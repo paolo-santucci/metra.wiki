@@ -191,7 +191,7 @@ features/  →  domain/  →  data/
 
 The HTML mockup is the canonical source of truth for every visual decision.
 
-1. Clone the wiki repo and open [`design/Métra Screens Light.html`](design/Métra Screens Light.html) in a browser. The HTML files live in the `design/` folder of the wiki, not the main repo.
+1. Open [Métra Screens Light](https://raw.githack.com/wiki/paolo-santucci/metra/design/M%C3%A9tra%20Screens%20Light.html) in a browser. The HTML files live in the `design/` folder of this wiki and are served through `raw.githack.com`. If the service is unavailable, clone the wiki (`git clone https://github.com/paolo-santucci/metra.wiki.git`) and open the file locally.
 2. Make your visual change in the HTML (it's a self-contained React app).
 3. Update `design/DESIGN-BIBLE.md` in the main repo to transcribe the new visual decision.
 4. Only then implement in Flutter.
@@ -321,19 +321,6 @@ Run through this before tagging a release.
 
 Never add analytics, telemetry, or crash-reporting packages — they violate principle 3.
 
-<!-- author notes
-Voice: derived from CLAUDE.md tone and STATUS.md session log prose — direct, imperative, concrete, no filler.
+---
 
-Corrections applied vs. the spec:
-- Spec said "wiki/design/Métra Screens Light.html" in the UI change protocol. Actual location is "design/Métra Screens Light.html" (confirmed from DESIGN-BIBLE.md and filesystem). Used the correct path. Maintainer should verify whether a wiki/design/ symlink or copy is intended.
-- iOS TestFlight: the spec describes upload as working on tag v*. The actual ios.yml deploy step contains "echo 'TODO: configure fastlane...'" — softened to "not yet configured" to avoid shipping false information.
-- CI table expanded: spec listed only format + analyze + coverage. quality.yml also runs license header check (tools/check_license_headers.sh), hard 80% coverage gate, and build_runner determinism check. All three added because contributors will hit them.
-
-Sections cut: none — all spec sections retained. The note about device_calendar being removed from MVP was not included (it's an internal decision, not contributor guidance).
-
-Verification gaps:
-- [VERIFY: wiki/design/ path — the spec said "wiki/design/Métra Screens Light.html" but the actual location confirmed by DESIGN-BIBLE.md and .git/config is "design/Métra Screens Light.html". Maintainer should confirm whether a wiki/design/ mirror is intended.]
-
-Corrections applied:
-- Repo URL fixed from spec's "paolosantucci" to "paolo-santucci" (confirmed from .git/config remote.origin.url).
--->
+[← Back to wiki home](Home)

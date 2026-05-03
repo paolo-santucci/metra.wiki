@@ -1,6 +1,6 @@
-# Contribute to Mētra: system architecture
+# System architecture
 
-<!-- author notes: voice calibrated from project copy and CLAUDE.md. Formality 3/5, second person, contractions on, dry warmth. Class diagram split into two blocks (entities/enums, then repositories/services) for GitHub Mermaid readability — combined diagram exceeded ~30 nodes and was unreadable. Several field names, enum values, and method signatures in the task brief were stale; all reconciled against actual source code. See the author notes section at the bottom for a full list of corrections. -->
+> **Visual reference.** The canonical screen designs are one click away — [Métra Screens Light](https://raw.githack.com/wiki/paolo-santucci/metra/design/M%C3%A9tra%20Screens%20Light.html). For domain entities and database details respectively, see [`domain-model.md`](domain-model.md) and [`data-layer.md`](data-layer.md).
 
 ---
 
@@ -84,7 +84,7 @@ metra/
 │   ├── core/
 │   ├── helpers/                # Fakes, mocks, shared test utilities
 │   └── goldens_*/              # Golden image snapshots
-├── design/                     # DESIGN-BIBLE.md (written canonical UI spec)
+├── design/                     # DESIGN-BIBLE.md + out-of-scope HTML explorations (Dark, Quick Entry, Prototype)
 ├── android/
 ├── ios/
 ├── assets/
@@ -125,6 +125,8 @@ Violations that are never permitted:
 ---
 
 ## 4. Domain model
+
+> The sections below summarise the domain layer for architectural context. The full reference — every entity field, repository method signature, use case, and domain service — lives in [`domain-model.md`](domain-model.md).
 
 ### 4.1 Entities and value objects
 
@@ -393,6 +395,8 @@ Abstract contract with no Flutter or platform imports. Methods: `initialize()`, 
 
 ## 5. Data layer
 
+> Architectural overview only. The full schema reference — every column, every migration step, repository implementations, and the cloud-sync flow — lives in [`data-layer.md`](data-layer.md).
+
 ### 5.1 Database schema
 
 The database is a SQLCipher-encrypted SQLite file. Schema is at version 5.
@@ -599,30 +603,10 @@ Three GitHub Actions workflows run on every push to `main` and on pull requests.
 
 Commit messages follow Conventional Commits (`feat:`, `fix:`, `refactor:`, `docs:`, `test:`, `chore:`). The git log is public documentation.
 
-**Privacy Policy** is published at `https://<user>.github.io/metra/privacy` (GitHub Pages / `docs/`). The URL appears in the Settings screen.
+**Privacy Policy** is published at `https://paolo-santucci.github.io/metra/privacy` (GitHub Pages / `docs/`). The URL appears in the Settings screen.
 
 ---
 
-<!-- author notes
+---
 
-Voice calibration: formality 3/5. Codebase is Italian-branded but code and docs are in English. Technical contributors audience — denser than consumer prose, tighter sentences, tables over paragraphs where possible. Contractions on. No exclamation points. Dry warmth in transitions.
-
-Class diagram split rationale: the brief asked for a single combined Mermaid classDiagram. At ~35 nodes with relationships, GitHub's Mermaid renderer produces an unreadable hairball. Split into three blocks: (1) entities + enums; (2) repository interfaces + Drift implementations; (3) services (domain + data). This satisfies the stated quality bar ("Keep the class diagram readable").
-
-Corrections made against source code (task brief was stale):
-
-- PainSymptomType enum values: actual are `cramps, backPain, headache, migraine, bloating, custom, fatigue, nausea, breastTenderness`. Brief used Italian names (`crampi`), missed `migraine` and `custom`, and wrote `breastTension` (actual: `breastTenderness`).
-- PainSymptomData field: `symptomType`, not `type`.
-- CycleEntryRepository interface: actual methods are `watchAll, getRecent(int n), insert, update, delete, replaceAll, deleteAll`. Brief truncated to `watchAll, getAll, replaceAll, deleteAll`.
-- AppSettingsRepository interface: actual methods are `watchSettings, getOrCreate, updateSettings, markOnboardingComplete, updateBackupState, saveDeclaredCycleLength`. Brief listed `getOrCreate, save, saveDeclaredCycleLength, watch`.
-- SyncLogRepository interface: actual methods are `append, getRecent({int limit}), deleteAll`. Brief listed `insert, getAll`.
-- KeyManagementService method: `getOrCreateDatabaseKey()`, not `getOrCreateKey()` as the brief wrote.
-- Schema version: database is at v5 (verified in `AppDatabase.schemaVersion`). The directory comment in the brief said "v4" — corrected to v5 throughout.
-- BackupService: actual `buildSnapshot()` method only (no serialize/deserialize — those are handled by `BackupSnapshot.encode()`/`decode()` and `EncryptionService`). Updated the description accordingly.
-- SyncOrchestrator: implements `BackupRunner` (a domain use-case interface), not a standalone class as the brief implied.
-- DropboxProvider: extends the `CloudBackupProvider` abstract class in `data/services/backup/dropbox_provider.dart`.
-- AppSettingsRepository method name: `watchSettings()`, not `watch()`.
-
-No [VERIFY:] claims remain — all descriptions are traceable to source files read in this session.
-
--->
+[← Back to wiki home](Home)

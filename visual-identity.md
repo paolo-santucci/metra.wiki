@@ -1,6 +1,11 @@
 # Visual identity and design system
 
-<!-- Table of contents -->
+> **Visual reference.** Open the canonical mockups directly in your browser:
+> [Métra Screens Light](https://raw.githack.com/wiki/paolo-santucci/metra/design/M%C3%A9tra%20Screens%20Light.html) ·
+> [Métra Design System](https://raw.githack.com/wiki/paolo-santucci/metra/design/M%C3%A9tra%20Design%20System.html) ·
+> [Métra App Icon](https://raw.githack.com/wiki/paolo-santucci/metra/design/M%C3%A9tra%20App%20Icon.html).
+
+## Table of contents
 
 - [Design process and authority chain](#design-process-and-authority-chain)
 - [Wordmark](#wordmark)
@@ -32,21 +37,21 @@
 
 Every UI change must follow this order without exception:
 
-1. Update [`design/Métra Screens Light.html`](design/Métra Screens Light.html) (in this wiki) — the HTML mockup is the ultimate source of truth.
+1. Update [Métra Screens Light](https://raw.githack.com/wiki/paolo-santucci/metra/design/M%C3%A9tra%20Screens%20Light.html) (the HTML mockup, hosted in the `design/` folder of this wiki) — the mockup is the ultimate source of truth.
 2. Update `design/DESIGN-BIBLE.md` (in the main repo) — the canonical written transcription of the mockup.
 3. Update Flutter code — never the reverse.
 
 **If `DESIGN-BIBLE.md` and the HTML mockup contradict each other, the HTML wins.** Patch the bible to match; never patch the HTML to match the bible or the Flutter code.
 
-The interactive HTML mockup files live in the `design/` folder of this wiki. Clone the wiki repo and open them locally in a browser — GitHub does not render them inline.
+The interactive mockups live in this wiki's `design/` folder and are served via `raw.githack.com` so contributors can open them in a browser without cloning. If the service is temporarily unavailable, clone the wiki (`git clone https://github.com/paolo-santucci/metra.wiki.git`) and open the files in `design/` locally.
 
-| File | Purpose |
-|---|---|
-| [Métra Screens Light](design/Métra Screens Light.html) | Canonical light-theme mockup — the super-canon |
-| [Métra Design System](design/Métra Design System.html) | Design-system catalog (reference; superseded by DESIGN-BIBLE.md on conflict) |
-| [Métra App Icon](design/Métra App Icon.html) | App icon variants |
+| File | Purpose | View |
+|---|---|---|
+| Métra Screens Light | Canonical light-theme mockup — the super-canon | [Open in browser](https://raw.githack.com/wiki/paolo-santucci/metra/design/M%C3%A9tra%20Screens%20Light.html) |
+| Métra Design System | Design-system catalog (reference; superseded by DESIGN-BIBLE.md on conflict) | [Open in browser](https://raw.githack.com/wiki/paolo-santucci/metra/design/M%C3%A9tra%20Design%20System.html) |
+| Métra App Icon | App icon variants | [Open in browser](https://raw.githack.com/wiki/paolo-santucci/metra/design/M%C3%A9tra%20App%20Icon.html) |
 
-Dark-theme, Quick Entry, and Prototype HTML files exist in the repo but are **out of scope for the current bible** — do not derive new product tokens from them.
+Dark-theme, Quick Entry, and Prototype HTML files live in the **main repo's `design/` folder** as historical explorations. They are **out of scope for the current bible** — do not derive new product tokens from them.
 
 The `TweaksPanel` in the HTML mockup (`palette`, `voce`, `respiro`) is a design-exploration tool. The only canonical defaults are `terracotta + romantico + respiro=1.0`. Alternative palettes (`lavanda`, `pietra`) and fonts (`netto`, `editoriale`) **must not ship**.
 
@@ -442,20 +447,6 @@ Canonical empty-state strings (use exactly as written, including ellipsis charac
 
 ---
 
-<!-- author notes
+---
 
-Voice: developer reference (not end-user how-to). Register mirrors DESIGN-BIBLE.md — declarative, rule-first, zero ceremony. No "welcome", no outcome-framing prose.
-
-Path discrepancy flagged in the authority chain section (task spec says `wiki/design/Métra Screens Light.html`; CLAUDE.md and DESIGN-BIBLE.md cross-reference the path without the `wiki/` prefix as `design/Métra Screens Light.html`). [VERIFY: confirm which directory the HTML mockups actually live in, and update cross-references in DESIGN-BIBLE.md § 17 if the wiki/ path is the authoritative one.]
-
-Sections cut or compressed from the full bible:
-- Phone shell / status bar spec (§ 3 of bible) — mockup chrome only, zero product relevance to UI contributors.
-- Per-screen layout specs (Calendar grid system, Today screen, Archivio, Statistiche, Onboarding, Impostazioni) — these are in DESIGN-BIBLE.md; this document is a design-system reference, not a per-screen spec.
-- Tabella view row geometry and fixture data — per-screen detail for DESIGN-BIBLE.md, not the design system.
-- `MetraMotion` durations beyond the two sanctioned animation specs — legacy/off-canvas values, excluded per advisor guidance.
-- Legacy `s0–s12` spacing aliases — excluded per advisor guidance; only canonical `sp*` scale surfaced.
-- `bianco` color token — excluded per task spec (nine tokens, not ten).
-- Full inchiostro alpha stop table (16 stops) — compressed to the seven stops in the task spec.
-- Full accent tint table (13 stops) — compressed to the five most commonly cited stops; full table remains in DESIGN-BIBLE.md § 1.1.2.
-
--->
+[← Back to wiki home](Home)

@@ -1,7 +1,10 @@
 # Domain model
 
-The domain layer (`lib/domain/`) is pure Dart — no Flutter imports, no Drift
-imports. It is fully testable in isolation.
+> **Visual reference.** When the entities below have a UI, see them in [Métra Screens Light](https://raw.githack.com/wiki/paolo-santucci/metra/design/M%C3%A9tra%20Screens%20Light.html). For their database representation see [`data-layer.md`](data-layer.md); for the architectural overview see [`architecture.md`](architecture.md).
+
+This page is the reference for every entity, value object, repository interface,
+use case, and domain service in `lib/domain/`. The layer is pure Dart — no
+Flutter imports, no Drift imports — and fully testable in isolation.
 
 ## Table of contents
 
@@ -120,9 +123,13 @@ class AppSettingsData {
 ```
 
 **Defaults** (`AppSettingsData.defaults()`):
-`languageCode='it'`, `darkMode=null`, `painEnabled=true`, `notesEnabled=true`,
+`languageCode=''`, `darkMode=null`, `painEnabled=true`, `notesEnabled=true`,
 `notificationDaysBefore=2`, `notificationsEnabled=false`,
 `onboardingCompleted=false`, `declaredCycleLength=null`.
+
+The empty `languageCode` is intentional: on a fresh install the app resolves
+the user's system locale at boot and persists it. The `app_settings` table
+column itself defaults to `'it'`, so existing installs are unaffected.
 
 **`copyWith` omits `declaredCycleLength`** — it is always preserved from the
 receiver unchanged, because it is updated exclusively via
@@ -224,7 +231,7 @@ class CycleStatsData {
   final double? painIntensityAvg;
   final PainTrend? painTrend;            // null if fewer than 3 pain data points
   final int cyclesTrackedCount;
-  final Map<PainSymptomType, int> symptomCounts; // all 8 fixed types always present
+  final Map<PainSymptomType, int> symptomCounts; // 8 non-custom PainSymptomType keys always present (custom is excluded)
 }
 ```
 
@@ -243,7 +250,7 @@ The v1→v2 migration (splitting `spotting` boolean + v3 flow index into
 class SyncLogEntity {
   final int? id;
   final DateTime timestamp;
-  final SyncProvider provider;    // SyncProvider.dropbox (v1.1: googleDrive, oneDrive)
+  final SyncProvider provider;    // currently only SyncProvider.dropbox
   final SyncOperation operation;  // backup | restore
   final bool success;
   final String? errorMessage;
@@ -485,13 +492,6 @@ replaced via a stable notification ID. `requestPermission()` is relevant for
 Android 13+ / API 33+; on iOS it returns `true` immediately because iOS
 permissions are handled during `initialize()`.
 
-<!-- author notes
-Voice calibration: no VOICE.md or STYLEGUIDE.md in this repo; defaulted to
-second-person-off (reference doc register), contractions off, formality 3/5,
-dry and precise. Developer audience implies grade 10–12 reading level.
-Sections: closely follows source code structure. 
-Verification gaps: none — all signatures confirmed against source files.
-Cuts: removed the appendix structure proposed in the brief; all verified
-content inlined. Did not produce a BackupSnapshot section separate from
-Supporting Entities since the decode logic lives entirely in the entity itself.
--->
+---
+
+[← Back to wiki home](Home)

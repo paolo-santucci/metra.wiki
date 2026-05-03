@@ -58,10 +58,11 @@ These are architectural constraints, not preferences. A contribution that violat
 | Routing | `go_router` | ^14.2.7 |
 | Charts | `fl_chart` | ^0.68.0 |
 | Fonts | Google Fonts (Inter + DM Serif Display) | ^6.2.1 |
-| Notifications | `flutter_local_notifications` | ^17.2.2 |
+| Notifications | `flutter_local_notifications` + `flutter_timezone` | ^17.2.2 / ^3.0.0 |
 | Export / Share | `file_picker`, `share_plus`, `csv` | ^8.1.2 / ^10.0.2 / ^6.0.0 |
-| Cloud backup | Dropbox via `http` | ^1.2.2 |
-| i18n | `intl` + Flutter gen_l10n | ^0.19.0 |
+| Cloud backup | Dropbox via `http` + `flutter_web_auth_2` | ^1.2.2 / ^4.0.0 |
+| SVG | `flutter_svg` | ^2.2.4 |
+| i18n | `intl` + Flutter gen_l10n | ^0.20.2 |
 
 Italian is the primary locale. English is the mirror.
 
@@ -98,7 +99,7 @@ flutter test
 flutter run
 ```
 
-**Before writing any UI:** read `design/DESIGN-BIBLE.md` in the main repo. All UI changes must conform to it. If something is missing from the bible, update [`design/Métra Screens Light.html`](design/Métra Screens Light.html) in this wiki first, then patch the bible, then implement in Flutter — never the reverse.
+**Before writing any UI:** read `design/DESIGN-BIBLE.md` in the main repo. All UI changes must conform to it. If something is missing from the bible, update [Métra Screens Light](https://raw.githack.com/wiki/paolo-santucci/metra/design/M%C3%A9tra%20Screens%20Light.html) (the canonical mockup, hosted in this wiki) first, then patch the bible, then implement in Flutter — never the reverse.
 
 ---
 
@@ -119,13 +120,15 @@ flutter run
 
 ## Design files
 
-The `design/` folder of this wiki contains the interactive HTML mockups that serve as the authoritative visual specification. Clone the wiki repository (`git clone https://github.com/paolo-santucci/metra.wiki.git`) and open the files locally in a browser — GitHub does not render them inline.
+The `design/` folder of this wiki contains the interactive HTML mockups that serve as the authoritative visual specification. Open them directly in your browser — no cloning required.
 
-| File | Role |
-|---|---|
-| [Métra Screens Light](design/Métra Screens Light.html) | **Canonical source of UI truth** (light theme) |
-| [Métra Design System](design/Métra Design System.html) | Design system catalog (the DESIGN-BIBLE takes precedence on any conflict) |
-| [Métra App Icon](design/Métra App Icon.html) | App icon variants (light + dark, iOS + Android) |
+| File | Role | View |
+|---|---|---|
+| Métra Screens Light | **Canonical source of UI truth** (light theme) | [Open in browser](https://raw.githack.com/wiki/paolo-santucci/metra/design/M%C3%A9tra%20Screens%20Light.html) |
+| Métra Design System | Design system catalog (the DESIGN-BIBLE takes precedence on any conflict) | [Open in browser](https://raw.githack.com/wiki/paolo-santucci/metra/design/M%C3%A9tra%20Design%20System.html) |
+| Métra App Icon | App icon variants (light + dark, iOS + Android) | [Open in browser](https://raw.githack.com/wiki/paolo-santucci/metra/design/M%C3%A9tra%20App%20Icon.html) |
+
+The links route through `raw.githack.com`, which serves the wiki's HTML files with the correct content type. If the service is temporarily unavailable, clone the wiki (`git clone https://github.com/paolo-santucci/metra.wiki.git`) and open the files in `design/` locally.
 
 The written transcription of the light-theme mockup is `design/DESIGN-BIBLE.md` in the main repository. If the bible and the HTML diverge, **the HTML wins**.
 

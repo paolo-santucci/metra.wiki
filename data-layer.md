@@ -1,5 +1,7 @@
 # Data layer
 
+> **Visual reference.** For the screens that read and write through this layer, see [Métra Screens Light](https://raw.githack.com/wiki/paolo-santucci/metra/design/M%C3%A9tra%20Screens%20Light.html). For the domain interfaces this layer implements, see [`domain-model.md`](domain-model.md).
+
 `lib/data/` implements the domain repository interfaces using Drift ORM on top of an SQLCipher-encrypted SQLite database. No domain or feature code touches Drift types, raw SQL, or HTTP directly — those concerns stay inside this layer.
 
 ## Table of contents
@@ -196,7 +198,7 @@ Local audit trail of backup and restore operations. Never included in the backup
 |---|---|---|---|---|
 | `id` | `INTEGER` | no | autoincrement | PK |
 | `timestamp` | `DATETIME` | no | — | UTC |
-| `provider` | `TEXT` | no | — | `'google_drive'` \| `'dropbox'` \| `'onedrive'` |
+| `provider` | `TEXT` | no | — | Currently only `'dropbox'`. The `SyncProvider` enum is reserved for future expansion (`google_drive`, `onedrive`); only `dropbox` is wired today. |
 | `operation` | `TEXT` | no | — | `'backup'` \| `'restore'` |
 | `success` | `BOOLEAN` | no | — | |
 | `error_message` | `TEXT` | yes | — | Non-null on failure |
@@ -401,17 +403,6 @@ Use an in-memory Drift database (`NativeDatabase.memory()`) for repository and D
 
 ---
 
-<!-- author notes
-Voice: second person, contractions on, formality ~3/5 (developer audience — slightly more
-formal than consumer docs), dry and direct, no exclamation points. No established VOICE.md
-found; calibrated from project README tone and code comment style.
+---
 
-Sections cut: none — the brief enumerated all sections.
-
-Verification gaps:
-- [VERIFY: SyncLogDao implementation file path — not read directly; inferred from brief
-  and repository pattern. Check lib/data/repositories/drift_sync_log_repository.dart exists.]
-- [VERIFY: The Dropbox "App folder" path behaviour (listFiles uses empty string "") is
-  documented in code comments in dropbox_provider.dart and confirmed in the listFiles
-  implementation; marked accurate.]
--->
+[← Back to wiki home](Home)
