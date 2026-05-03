@@ -125,8 +125,8 @@ The `design/` folder of this wiki contains the interactive HTML mockups that ser
 | File | Role | View |
 |---|---|---|
 | Métra Screens Light | **Canonical source of UI truth** (light theme) | [Open in browser](https://paolo-santucci.github.io/metra/design/metra-screens-light.html) |
-| Métra Design System | Design system catalog (the DESIGN-BIBLE takes precedence on any conflict) | [Open in browser](https://raw.githack.com/wiki/paolo-santucci/metra/design/M%C3%A9tra%20Design%20System.html) |
-| Métra App Icon | App icon variants (light + dark, iOS + Android) | [Open in browser](https://raw.githack.com/wiki/paolo-santucci/metra/design/M%C3%A9tra%20App%20Icon.html) |
+| Métra Design System | Design system catalog (the DESIGN-BIBLE takes precedence on any conflict) | [Open in browser](https://paolo-santucci.github.io/metra/design/metra-design-system.html) |
+| Métra App Icon | App icon variants (light + dark, iOS + Android) | [Open in browser](https://paolo-santucci.github.io/metra/design/metra-appa-icon.html) |
 
 The links route through `raw.githack.com`, which serves the wiki's HTML files with the correct content type. If the service is temporarily unavailable, clone the wiki (`git clone https://github.com/paolo-santucci/metra.wiki.git`) and open the files in `design/` locally.
 
