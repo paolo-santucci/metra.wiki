@@ -84,8 +84,7 @@ metra/
 │   ├── core/
 │   ├── helpers/                # Fakes, mocks, shared test utilities
 │   └── goldens_*/              # Golden image snapshots
-├── design/                     # DESIGN-BIBLE.md + Figma-source HTML mockups
-├── wiki/                       # This documentation
+├── design/                     # DESIGN-BIBLE.md (written canonical UI spec)
 ├── android/
 ├── ios/
 ├── assets/

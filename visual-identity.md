@@ -32,19 +32,19 @@
 
 Every UI change must follow this order without exception:
 
-1. Update `wiki/design/Métra Screens Light.html` — the HTML mockup is the ultimate source of truth.
-2. Update `design/DESIGN-BIBLE.md` — the canonical written transcription of the mockup.
+1. Update [`design/Métra Screens Light.html`](design/Métra Screens Light.html) (in this wiki) — the HTML mockup is the ultimate source of truth.
+2. Update `design/DESIGN-BIBLE.md` (in the main repo) — the canonical written transcription of the mockup.
 3. Update Flutter code — never the reverse.
 
 **If `DESIGN-BIBLE.md` and the HTML mockup contradict each other, the HTML wins.** Patch the bible to match; never patch the HTML to match the bible or the Flutter code.
 
-The interactive HTML mockup files are:
+The interactive HTML mockup files live in the `design/` folder of this wiki. Clone the wiki repo and open them locally in a browser — GitHub does not render them inline.
 
 | File | Purpose |
 |---|---|
-| `wiki/design/Métra Screens Light.html` | Canonical light-theme mockup — the super-canon |
-| `wiki/design/Métra Design System.html` | Design-system catalog (reference; superseded by DESIGN-BIBLE.md on conflict) |
-| `wiki/design/Métra App Icon.html` | App icon variants |
+| [Métra Screens Light](design/Métra Screens Light.html) | Canonical light-theme mockup — the super-canon |
+| [Métra Design System](design/Métra Design System.html) | Design-system catalog (reference; superseded by DESIGN-BIBLE.md on conflict) |
+| [Métra App Icon](design/Métra App Icon.html) | App icon variants |
 
 Dark-theme, Quick Entry, and Prototype HTML files exist in the repo but are **out of scope for the current bible** — do not derive new product tokens from them.
 

@@ -1,9 +1,5 @@
 # Domain model
 
-This document reflects the code as of commit `59c2a35`; all signatures were
-verified against `lib/domain/`. The original task brief contained divergences
-from the code — this document follows the code, not the brief.
-
 The domain layer (`lib/domain/`) is pure Dart — no Flutter imports, no Drift
 imports. It is fully testable in isolation.
 

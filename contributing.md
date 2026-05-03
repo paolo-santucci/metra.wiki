@@ -1,6 +1,6 @@
-# Contribute to Métra
+# Contribute to Mētra
 
-Métra is a privacy-first, local-first, GPL-3.0 menstrual cycle tracker built with Flutter. Contributions are welcome — this guide covers everything you need to go from clone to merged PR.
+Mētra is a privacy-first, local-first, GPL-3.0 menstrual cycle tracker built with Flutter. Contributions are welcome — this guide covers everything you need to go from clone to merged PR.
 
 ## Table of contents
 
@@ -58,7 +58,8 @@ Every change must respect these five constraints. A PR that violates them won't 
 ### First-time setup
 
 ```bash
-git clone https://github.com/paolo-santucci/metra.git
+git clone https://github.com/paolo-santucci/metra.git  # main app repo
+git clone https://github.com/paolo-santucci/metra.wiki.git  # wiki + design HTML files
 cd metra
 flutter pub get
 dart run build_runner build --delete-conflicting-outputs
@@ -68,7 +69,7 @@ flutter run  # requires a connected Android device or emulator
 
 ### Code generation
 
-Métra uses `build_runner` for Drift DAO code and Riverpod providers.
+Mētra uses `build_runner` for Drift DAO code and Riverpod providers.
 
 ```bash
 # One-shot (during development)
@@ -190,9 +191,9 @@ features/  →  domain/  →  data/
 
 The HTML mockup is the canonical source of truth for every visual decision.
 
-1. Open `design/Métra Screens Light.html` in a browser.
+1. Clone the wiki repo and open [`design/Métra Screens Light.html`](design/Métra Screens Light.html) in a browser. The HTML files live in the `design/` folder of the wiki, not the main repo.
 2. Make your visual change in the HTML (it's a self-contained React app).
-3. Update `design/DESIGN-BIBLE.md` to transcribe the new visual decision.
+3. Update `design/DESIGN-BIBLE.md` in the main repo to transcribe the new visual decision.
 4. Only then implement in Flutter.
 
 Never change Flutter first. If the HTML mockup and the Design Bible diverge, the HTML wins — patch the Bible to match, never the reverse.

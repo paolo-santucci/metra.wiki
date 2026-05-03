@@ -82,7 +82,7 @@ Development happens on Fedora Linux. There is no Mac locally and no iOS simulato
 
 ```bash
 # 1. Clone
-git clone https://github.com/paolosantucci/metra.git
+git clone https://github.com/paolo-santucci/metra.git
 cd metra
 
 # 2. Get dependencies
@@ -98,7 +98,7 @@ flutter test
 flutter run
 ```
 
-**Before writing any UI:** read `design/DESIGN-BIBLE.md`. All UI changes must conform to it. If something is missing from the bible, update `wiki/design/Métra Screens Light.html` first, then the bible, then Flutter — never the reverse.
+**Before writing any UI:** read `design/DESIGN-BIBLE.md` in the main repo. All UI changes must conform to it. If something is missing from the bible, update [`design/Métra Screens Light.html`](design/Métra Screens Light.html) in this wiki first, then patch the bible, then implement in Flutter — never the reverse.
 
 ---
 
@@ -119,15 +119,15 @@ flutter run
 
 ## Design files
 
-The `wiki/design/` directory contains the interactive HTML mockups that serve as the authoritative visual specification:
+The `design/` folder of this wiki contains the interactive HTML mockups that serve as the authoritative visual specification. Clone the wiki repository (`git clone https://github.com/paolo-santucci/metra.wiki.git`) and open the files locally in a browser — GitHub does not render them inline.
 
 | File | Role |
 |---|---|
-| `wiki/design/Métra Screens Light.html` | **Canonical source of UI truth** (light theme) |
-| `wiki/design/Métra Design System.html` | Design system catalog (the DESIGN-BIBLE takes precedence on any conflict) |
-| `wiki/design/Métra App Icon.html` | App icon variants (light + dark, iOS + Android) |
+| [Métra Screens Light](design/Métra Screens Light.html) | **Canonical source of UI truth** (light theme) |
+| [Métra Design System](design/Métra Design System.html) | Design system catalog (the DESIGN-BIBLE takes precedence on any conflict) |
+| [Métra App Icon](design/Métra App Icon.html) | App icon variants (light + dark, iOS + Android) |
 
-The HTML mockups are not static images — open them in a browser to interact with the screens.
+The written transcription of the light-theme mockup is `design/DESIGN-BIBLE.md` in the main repository. If the bible and the HTML diverge, **the HTML wins**.
 
 ---
 

@@ -1,6 +1,3 @@
-<!-- voice: second person, contractions on, formality 3/5, dry and direct, no exclamation points; no established VOICE.md — derived from README tone and inline code comment style -->
-<!-- remove this comment before publishing -->
-
 # Data layer
 
 `lib/data/` implements the domain repository interfaces using Drift ORM on top of an SQLCipher-encrypted SQLite database. No domain or feature code touches Drift types, raw SQL, or HTTP directly — those concerns stay inside this layer.
